@@ -2,10 +2,11 @@ import { ChevronRight } from "lucide-react";
 import CTAButton from "@/components/ui/CTAButton";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { PROCESS } from "@/lib/content";
+import type { Content } from "@/lib/content";
 
 /** Bloco 6 · Como funciona — grade de blocos cinza, como "Alguns clientes que confiam em nosso trabalho". */
-export default function Process() {
+export default function Process({ t }: { t: Content }) {
+  const PROCESS = t.process;
   return (
     <section id="processo" className="bg-white pb-24 pt-8 md:pb-32 md:pt-12">
       <div className="shell">

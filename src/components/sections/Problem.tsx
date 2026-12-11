@@ -4,17 +4,12 @@ import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import WaveLines from "@/components/ui/WaveLines";
 import { PHOTOS } from "@/lib/config";
-import { PROBLEM } from "@/lib/content";
+import type { Content } from "@/lib/content";
 
-/** Etapas mostradas nos cartões flutuantes (ilustram "um atraso na alvenaria trava a elétrica"). */
-const stages = [
-  { name: "Demolição", state: "ok" },
-  { name: "Alvenaria", state: "late" },
-  { name: "Elétrica", state: "blocked" },
-  { name: "Revestimentos", state: "blocked" },
-] as const;
+/** Estado de cada etapa nos cartões flutuantes (ilustram "um atraso na alvenaria trava a elétrica"). Os nomes vêm de content.problem.stages. */
+const STAGE_STATES = ["ok", "late", "blocked", "blocked"] as const;
 
-function StageDot({ state }: { state: (typeof stages)[number]["state"] }) {
+function StageDot({ state }: { state: (typeof STAGE_STATES)[number] }) {
   const map = {
     ok: { cls: "bg-navy-800 text-white", Icon: Check },
     late: { cls: "bg-[#e0583f] text-white", Icon: AlertTriangle },
@@ -38,7 +33,8 @@ function Bars({ color }: { color: string }) {
 }
 
 /** Bloco 4 · Identificação / problema — no formato de "Por que nos escolher?" da referência. */
-export default function Problem() {
+export default function Problem({ t }: { t: Content }) {
+  const PROBLEM = t.problem;
   return (
     <section className="bg-deep relative isolate overflow-hidden py-24 text-white md:py-[8.5rem]">
       <WaveLines className="absolute inset-x-0 top-0 -z-10 h-[70%] w-full text-[#2a4f8a]/40" />
@@ -79,7 +75,7 @@ export default function Problem() {
               </span>
             </div>
             <div className="relative pr-[10%] pt-[13%]">
-              <PhotoSlot src={PHOTOS.problem} kind="fachada" alt="Obra com etapas dependentes" className="aspect-[47/53] rounded-sm" />
+              <PhotoSlot src={PHOTOS.problem} kind="fachada" alt={PROBLEM.photoAlt} className="aspect-[47/53] rounded-sm" />
             </div>
           </div>
 
@@ -87,15 +83,15 @@ export default function Problem() {
           <div className="absolute left-0 top-[38%] w-[17rem] rounded-md bg-white p-6 text-ink shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] sm:w-[21rem] lg:-left-[1.75rem]">
             <div className="flex items-start justify-between">
               <div>
-                <p className="font-heading text-2xl font-semibold leading-none text-navy-800">Alvenaria</p>
-                <p className="mt-1.5 text-[0.9375rem] text-muted">Atraso na etapa</p>
+                <p className="font-heading text-2xl font-semibold leading-none text-navy-800">{PROBLEM.cardLate.title}</p>
+                <p className="mt-1.5 text-[0.9375rem] text-muted">{PROBLEM.cardLate.text}</p>
               </div>
               <Bars color="#e0583f" />
             </div>
             <div className="my-4 h-[3px] rounded-full bg-[#eef1f6]" />
             <div className="flex -space-x-1.5">
-              {stages.map((s) => (
-                <StageDot key={s.name} state={s.state} />
+              {STAGE_STATES.map((state, i) => (
+                <StageDot key={PROBLEM.stages[i]} state={state} />
               ))}
             </div>
           </div>
@@ -104,15 +100,15 @@ export default function Problem() {
           <div className="absolute -bottom-6 right-4 w-[16rem] rounded-md bg-white p-6 text-ink shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] sm:right-[22%] sm:w-[21rem] lg:-bottom-10">
             <div className="flex items-start justify-between">
               <div>
-                <p className="font-heading text-2xl font-semibold leading-none text-navy-800">Elétrica</p>
-                <p className="mt-1.5 text-[0.9375rem] text-muted">Travada pela alvenaria</p>
+                <p className="font-heading text-2xl font-semibold leading-none text-navy-800">{PROBLEM.cardBlocked.title}</p>
+                <p className="mt-1.5 text-[0.9375rem] text-muted">{PROBLEM.cardBlocked.text}</p>
               </div>
               <Bars color="#9aa6b8" />
             </div>
             <div className="my-4 h-[3px] rounded-full bg-[#eef1f6]" />
             <div className="flex items-center gap-2 text-sm text-muted">
               <Lock className="h-4 w-4 text-navy-800/50" aria-hidden />
-              Revestimentos e pintura aguardando
+              {PROBLEM.cardBlocked.note}
             </div>
           </div>
         </Reveal>

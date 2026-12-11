@@ -3,24 +3,26 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ChevronRight } from "lucide-react";
+import { useContent } from "@/components/ui/ContentProvider";
 import FacadeDrawing from "@/components/ui/FacadeDrawing";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { PHOTOS, WHATSAPP_URL } from "@/lib/config";
-import { FINAL_CTA, WHATSAPP_MESSAGE } from "@/lib/content";
+import { PHOTOS, whatsappUrl } from "@/lib/config";
 
 /**
  * Bloco 11 · CTA final — no formato de "Quer nos enviar uma mensagem?": título à esquerda e
- * cartão branco sobreposto à faixa de imagem. Os campos apenas completam a mensagem
- * pré-preenchida do WhatsApp; nada é enviado a servidor algum.
+ * cartão branco sobreposto à faixa de imagem. Os campos apenas acrescentam detalhes à mensagem
+ * pré-preenchida do WhatsApp ("Olá! Vim pelo site..."); nada é enviado a servidor algum.
  */
 export default function FinalCTA() {
+  const { finalCta: FINAL_CTA, form, whatsappMessage } = useContent();
   const [city, setCity] = useState("");
   const [work, setWork] = useState("");
 
-  const message = WHATSAPP_MESSAGE.replace("[cidade]", city.trim() || "[cidade]").replace("[ambiente/tipo de obra]", work.trim() || "[ambiente/tipo de obra]");
-  const href = WHATSAPP_URL.replace(/text=[^&]*/, `text=${encodeURIComponent(message)}`);
+  const details = [city.trim() && form.cityDetail.replace("{v}", city.trim()), work.trim() && form.workDetail.replace("{v}", work.trim())].filter(Boolean);
+  const message = details.length ? `${whatsappMessage}. ${details.join(" ")}` : whatsappMessage;
+  const href = whatsappUrl(message);
 
   const input =
     "mt-2 h-11 w-full rounded-md border border-[#e0e0e0] bg-white px-4 text-[0.9375rem] text-ink outline-none transition-colors placeholder:text-[#b3b3b3] focus:border-gold";
@@ -56,15 +58,15 @@ export default function FinalCTA() {
             className="rounded-2xl bg-white px-6 pb-10 pt-10 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.3)] sm:px-9 md:pb-[3.25rem] md:pt-14"
           >
             <label className="block font-heading text-base text-[#3d3d3d]">
-              Cidade do imóvel
-              <input value={city} onChange={(e) => setCity(e.target.value)} placeholder="Ex.: Ciudad del Este" autoComplete="address-level2" className={input} />
+              {form.cityLabel}
+              <input value={city} onChange={(e) => setCity(e.target.value)} placeholder={form.cityPlaceholder} autoComplete="address-level2" className={input} />
             </label>
             <label className="mt-5 block font-heading text-base text-[#3d3d3d]">
-              Ambiente ou tipo de obra
-              <input value={work} onChange={(e) => setWork(e.target.value)} placeholder="Ex.: cozinha e banheiro" className={input} />
+              {form.workLabel}
+              <input value={work} onChange={(e) => setWork(e.target.value)} placeholder={form.workPlaceholder} className={input} />
             </label>
 
-            <p className="mt-5 font-heading text-base text-[#3d3d3d]">Mensagem</p>
+            <p className="mt-5 font-heading text-base text-[#3d3d3d]">{form.messageLabel}</p>
             <div className="mt-2 flex gap-3 rounded-md border border-[#e0e0e0] bg-gray/60 p-4 text-[0.9375rem] leading-relaxed text-ink">
               <WhatsAppIcon className="mt-0.5 h-5 w-5 shrink-0 text-[#00a884]" />
               <p aria-live="polite">{message}</p>

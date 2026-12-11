@@ -2,17 +2,18 @@ import { MapPin } from "lucide-react";
 import { FullLogo } from "@/components/ui/Logo";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { ABOUT, TAGLINE } from "@/lib/content";
+import type { Content } from "@/lib/content";
 
 /** Bloco 9 · Quem dirige sua obra — duas colunas como "Sobre a Datto": título e marca à esquerda, texto à direita. */
-export default function About() {
+export default function About({ t }: { t: Content }) {
+  const { about: ABOUT, tagline: TAGLINE } = t;
   return (
     <section className="bg-white py-24 md:py-32">
       <div className="shell grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <SectionHeading title={ABOUT.title} />
           <Reveal delay={0.08} className="mt-10 max-w-[22rem]">
-            <FullLogo className="h-auto w-full max-w-[16rem]" />
+            <FullLogo line={t.logoLine} className="h-auto w-full max-w-[16rem]" />
           </Reveal>
         </div>
         <div>
@@ -30,7 +31,7 @@ export default function About() {
               ))}
               <li className="flex items-center gap-2 rounded-md bg-navy-800 px-4 py-2.5 font-heading text-sm font-semibold uppercase text-white">
                 <MapPin className="h-4 w-4 text-gold-light" aria-hidden />
-                Paraguai
+                {t.ui.country}
               </li>
             </ul>
           </Reveal>

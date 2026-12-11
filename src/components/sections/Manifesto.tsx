@@ -2,13 +2,14 @@ import Image from "next/image";
 import FacadeDrawing from "@/components/ui/FacadeDrawing";
 import Reveal from "@/components/ui/Reveal";
 import { PHOTOS } from "@/lib/config";
-import { MANIFESTO } from "@/lib/content";
+import type { Content } from "@/lib/content";
 
 /**
  * Bloco 7 · Manifesto — faixa de largura total no formato do destaque de projeto da referência:
  * rótulo pequeno e título à esquerda, texto à direita, sobre imagem escurecida.
  */
-export default function Manifesto() {
+export default function Manifesto({ t }: { t: Content }) {
+  const MANIFESTO = t.manifesto;
   return (
     <section className="relative isolate overflow-hidden bg-[#5f6669] text-white">
       {PHOTOS.manifesto ? (

@@ -1,6 +1,8 @@
+"use client";
+
 import { ChevronRight } from "lucide-react";
+import { useWhatsappUrl } from "@/components/ui/ContentProvider";
 import { WhatsAppIcon } from "@/components/ui/Icons";
-import { WHATSAPP_URL } from "@/lib/config";
 
 type Props = {
   label: string;
@@ -29,17 +31,19 @@ const variants = {
 /** Botão retangular da referência. Todos levam ao WhatsApp com a mensagem pré-preenchida. */
 export default function CTAButton({
   label,
-  href = WHATSAPP_URL,
+  href,
   variant = "gold",
   size = "default",
   whatsapp = false,
   full = false,
   className = "",
 }: Props) {
-  const external = /^https?:/.test(href);
+  const whatsappHref = useWhatsappUrl();
+  const url = href ?? whatsappHref;
+  const external = /^https?:/.test(url);
   return (
     <a
-      href={href}
+      href={url}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={`group inline-flex items-center justify-center rounded-md font-heading leading-none transition-all duration-300 ${variants[variant]} ${sizes[size]} ${full ? "w-full" : ""} ${className}`}
     >

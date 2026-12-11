@@ -5,10 +5,11 @@ import { Plus } from "lucide-react";
 import CTAButton from "@/components/ui/CTAButton";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { FAQ as content, NAV } from "@/lib/content";
+import { useContent } from "@/components/ui/ContentProvider";
 
 /** Bloco 10 · Perguntas frequentes — título à esquerda e lista entre filetes, na linguagem da referência. */
 export default function FAQ() {
+  const { faq: content, nav: NAV } = useContent();
   const [open, setOpen] = useState<number | null>(null);
   return (
     <section id="faq" className="bg-gray py-24 md:py-32">

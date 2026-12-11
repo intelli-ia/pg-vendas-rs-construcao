@@ -3,7 +3,7 @@ import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import type { ArtKind } from "@/components/ui/BlueprintArt";
 import { SERVICE_PHOTOS } from "@/lib/config";
-import { SERVICES } from "@/lib/content";
+import type { Content } from "@/lib/content";
 
 const arts: ArtKind[] = ["planta", "revestimento", "loja", "fachada"];
 
@@ -18,7 +18,8 @@ function CardTitle({ text }: { text: string }) {
 }
 
 /** Bloco 3 · Serviços — no formato de "A excelência da Datto": filetes, título grande e cartões com foto. */
-export default function Services() {
+export default function Services({ t }: { t: Content }) {
+  const SERVICES = t.services;
   return (
     <section id="servicos" className="bg-white py-20 md:py-28">
       <div className="shell">

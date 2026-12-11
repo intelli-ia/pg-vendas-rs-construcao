@@ -2,14 +2,15 @@ import Image from "next/image";
 import CTAButton from "@/components/ui/CTAButton";
 import FacadeDrawing from "@/components/ui/FacadeDrawing";
 import { PHOTOS } from "@/lib/config";
-import { HERO, TAGLINE } from "@/lib/content";
+import type { Content } from "@/lib/content";
 
 /**
  * Bloco 1 · Abertura — composição do topo da referência: imagem em tela cheia,
  * filete vertical com ponto, título grande fino/negrito, botão à esquerda e
  * texto à direita, apoiado em um filete horizontal que corre até a borda.
  */
-export default function Hero() {
+export default function Hero({ t }: { t: Content }) {
+  const { hero: HERO, tagline: TAGLINE } = t;
   return (
     <section id="topo" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-navy-900 text-white">
       {/* fundo */}

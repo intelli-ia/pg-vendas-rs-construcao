@@ -1,11 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useContent, useWhatsappUrl } from "@/components/ui/ContentProvider";
 import { WhatsAppIcon } from "@/components/ui/Icons";
-import { WHATSAPP_URL } from "@/lib/config";
 
-/** Atalho do WhatsApp depois da primeira dobra. Some sobre o CTA final e o rodapé. */
+/**
+ * Botão "perseguidor": acompanha a rolagem no canto da tela e abre o WhatsApp com a mensagem pronta.
+ * Entra depois da primeira dobra (o topo já tem o próprio botão) e sai quando o CTA final está na tela,
+ * para não competir com ele — mesmo comportamento da barra fixa dos outros projetos.
+ */
 export default function FloatingWhatsApp() {
+  const { nav, ui } = useContent();
+  const href = useWhatsappUrl();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -33,15 +39,15 @@ export default function FloatingWhatsApp() {
 
   return (
     <a
-      href={WHATSAPP_URL}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Falar pelo WhatsApp"
+      aria-label={ui.whatsappAria}
       inert={!visible}
-      className={`group fixed bottom-5 right-5 z-40 flex items-center gap-3 transition-all duration-500 sm:bottom-7 sm:right-7 ${visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`}
+      className={`group fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 z-40 flex items-center gap-2.5 transition-all duration-500 sm:right-7 sm:gap-3 md:bottom-7 ${visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`}
     >
-      <span className="hidden rounded-[3px] bg-navy-900 px-4 py-2.5 font-heading text-xs font-bold uppercase tracking-[0.12em] text-white shadow-xl transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 md:block md:translate-x-2 md:opacity-0">
-        Pedir orçamento
+      <span className="rounded-[3px] bg-navy-900 px-3.5 py-2.5 font-heading text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-white shadow-xl transition-colors duration-300 group-hover:bg-navy-700 sm:px-4 sm:text-xs">
+        {nav.cta}
       </span>
       <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-[0_16px_34px_-10px_rgba(37,211,102,0.7)] transition-transform duration-300 group-hover:scale-105">
         <span aria-hidden className="ping-soft absolute inset-0 rounded-full bg-whatsapp" />

@@ -2,13 +2,14 @@ import { Check, ClipboardCheck, Scale } from "lucide-react";
 import CTAButton from "@/components/ui/CTAButton";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { COMPARE } from "@/lib/content";
+import type { Content } from "@/lib/content";
 
 /**
  * Bloco 8 · Comparação de propostas — no formato de "O que as pessoas falam":
  * título e divisória vertical com destaque à direita; abaixo, quadro azul com a lista de verificação.
  */
-export default function Compare() {
+export default function Compare({ t }: { t: Content }) {
+  const COMPARE = t.compare;
   return (
     <section className="bg-gray py-24 md:py-32">
       <div className="shell">

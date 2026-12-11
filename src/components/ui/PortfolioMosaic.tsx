@@ -23,11 +23,12 @@ const LAYOUT = [
   "col-span-2 aspect-[16/9] md:aspect-auto md:col-span-2",
 ];
 
-export default function PortfolioMosaic() {
+export default function PortfolioMosaic({ obras }: { obras: { title: string; tag: string }[] }) {
   return (
     <div className="relative isolate">
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 md:grid-rows-[repeat(3,minmax(0,15.5rem))] md:gap-4 xl:grid-rows-[repeat(3,minmax(0,17.5rem))]">
-        {OBRAS.map((o, i) => {
+        {OBRAS.map((photo, i) => {
+          const o = { ...photo, ...obras[i] };
           const big = i === 0;
           return (
             <li key={o.title} className={`${LAYOUT[i]} relative`}>

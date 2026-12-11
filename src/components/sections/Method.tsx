@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import CTAButton from "@/components/ui/CTAButton";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { METHOD } from "@/lib/content";
+import { useContent } from "@/components/ui/ContentProvider";
 
 /** recuo que alinha o primeiro cartão ao container (mesmos respiros do .shell); a fileira sangra à direita */
 const EDGE =
@@ -13,6 +13,7 @@ const EDGE =
 
 /** Bloco 5 · Mecanismo — no formato de "Nossos valores": título, setas, filete e cartões numerados. */
 export default function Method() {
+  const { method: METHOD, ui } = useContent();
   const track = useRef<HTMLDivElement>(null);
   const scroll = (dir: number) => {
     const el = track.current;
@@ -27,10 +28,10 @@ export default function Method() {
         <div className="flex items-end justify-between gap-8">
           <SectionHeading title={METHOD.title} className="max-w-[46rem]" />
           <div className="hidden shrink-0 gap-4 pb-2 pr-[4.5rem] md:flex xl:hidden">
-            <button type="button" onClick={() => scroll(-1)} aria-label="Anterior" className="flex h-[2.125rem] w-[2.125rem] items-center justify-center rounded-full border border-ink text-ink transition-colors hover:border-gold hover:bg-gold hover:text-white">
+            <button type="button" onClick={() => scroll(-1)} aria-label={ui.prev} className="flex h-[2.125rem] w-[2.125rem] items-center justify-center rounded-full border border-ink text-ink transition-colors hover:border-gold hover:bg-gold hover:text-white">
               <ArrowLeft className="h-4 w-4" />
             </button>
-            <button type="button" onClick={() => scroll(1)} aria-label="Próximo" className="flex h-[2.125rem] w-[2.125rem] items-center justify-center rounded-full border border-ink text-ink transition-colors hover:border-gold hover:bg-gold hover:text-white">
+            <button type="button" onClick={() => scroll(1)} aria-label={ui.next} className="flex h-[2.125rem] w-[2.125rem] items-center justify-center rounded-full border border-ink text-ink transition-colors hover:border-gold hover:bg-gold hover:text-white">
               <ArrowRight className="h-4 w-4" />
             </button>
           </div>
@@ -59,10 +60,10 @@ export default function Method() {
       </div>
 
       <div className="shell mt-8 flex justify-center gap-4 md:hidden">
-        <button type="button" onClick={() => scroll(-1)} aria-label="Anterior" className="flex h-[2.125rem] w-[2.125rem] items-center justify-center rounded-full border border-ink">
+        <button type="button" onClick={() => scroll(-1)} aria-label={ui.prev} className="flex h-[2.125rem] w-[2.125rem] items-center justify-center rounded-full border border-ink">
           <ArrowLeft className="h-4 w-4" />
         </button>
-        <button type="button" onClick={() => scroll(1)} aria-label="Próximo" className="flex h-[2.125rem] w-[2.125rem] items-center justify-center rounded-full border border-ink">
+        <button type="button" onClick={() => scroll(1)} aria-label={ui.next} className="flex h-[2.125rem] w-[2.125rem] items-center justify-center rounded-full border border-ink">
           <ArrowRight className="h-4 w-4" />
         </button>
       </div>
