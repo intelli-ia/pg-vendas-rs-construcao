@@ -21,7 +21,7 @@ export default function FinalCTA() {
   const [work, setWork] = useState("");
 
   const details = [city.trim() && form.cityDetail.replace("{v}", city.trim()), work.trim() && form.workDetail.replace("{v}", work.trim())].filter(Boolean);
-  const message = details.length ? `${whatsappMessage}. ${details.join(" ")}` : whatsappMessage;
+  const message = details.length ? `${form.intro} ${details.join(" ")}` : whatsappMessage;
   const href = whatsappUrl(message);
 
   const input =

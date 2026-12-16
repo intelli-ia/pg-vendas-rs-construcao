@@ -1,5 +1,5 @@
 /**
- * Copy oficial — "R&S Gestão e Obras | Português" (versão Brasil, rota "/").
+ * Copy oficial — "R&S Gestão e Obras | Português" (versão Brasil, rota "/br").
  * Texto transcrito do documento; alterar somente com aprovação.
  * Nos títulos, `lead` e `highlight` apenas dividem a frase para o destaque visual.
  * A versão em espanhol (Paraguai) está em es.ts e precisa manter exatamente a mesma estrutura.
@@ -232,6 +232,8 @@ export const pt = {
 
   /** Formulário do bloco final: os campos só acrescentam detalhes à mensagem acima. */
   form: {
+    /** abertura da mensagem quando o visitante preenche os campos */
+    intro: "Olá! Vim pelo site e gostaria de saber mais informações.",
     cityLabel: "Cidade do imóvel",
     cityPlaceholder: "Ex.: Ciudad del Este",
     workLabel: "Ambiente ou tipo de obra",

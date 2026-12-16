@@ -12,7 +12,7 @@ export function buildMetadata(t: Content, path: string): Metadata {
     description,
     alternates: {
       canonical: path,
-      languages: { [CONTENT.pt.lang]: "/", [CONTENT.es.lang]: "/py" },
+      languages: { [CONTENT.pt.lang]: "/br", [CONTENT.es.lang]: "/", "x-default": "/" },
     },
     openGraph: { title, description, type: "website", locale: t.ogLocale, siteName: t.brand, url: path },
     twitter: { card: "summary_large_image", title, description },

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import CTAButton from "@/components/ui/CTAButton";
 import FacadeDrawing from "@/components/ui/FacadeDrawing";
+import LanguageSwitch from "@/components/ui/LanguageSwitch";
 import { PHOTOS } from "@/lib/config";
 import type { Content } from "@/lib/content";
 
@@ -37,9 +38,11 @@ export default function Hero({ t }: { t: Content }) {
           <div aria-hidden className="absolute bottom-[calc(100%-4.6rem)] left-0 hidden h-[40rem] w-px bg-gradient-to-b from-white/0 via-white/40 to-white/50 lg:block">
             <span className="absolute -bottom-1 left-1/2 h-[9px] w-[9px] -translate-x-1/2 rounded-full bg-white/85" />
           </div>
-          <p className="rise mb-4 font-heading text-[0.8125rem] font-semibold uppercase tracking-[0.2em] text-gold-soft [animation-delay:60ms] sm:text-sm lg:mb-5">
-            {TAGLINE.join(" · ")}
-          </p>
+          {/* idioma: no celular fica acima da assinatura; no desktop, na ponta direita */}
+          <div className="rise mb-4 flex flex-col-reverse items-start gap-4 [animation-delay:60ms] sm:flex-row sm:items-center sm:justify-between lg:mb-5">
+            <p className="font-heading text-[0.8125rem] font-semibold uppercase tracking-[0.2em] text-gold-soft sm:text-sm">{TAGLINE.join(" · ")}</p>
+            <LanguageSwitch locale={t.locale} />
+          </div>
           <h1 className="rise type-hero max-w-[54rem] font-heading uppercase [animation-delay:120ms] lg:[font-size:min(3.75rem,max(2.5rem,7.4svh))]">
             <span className="font-light">{HERO.title.lead} </span>
             <strong className="font-semibold">{HERO.title.highlight}</strong>

@@ -1,6 +1,6 @@
 /**
- * Copy "R&S Gestión y Obras | Español" — versión Paraguay (rota "/py").
- * Tradução fiel do texto em português (pt.ts); a estrutura precisa ser idêntica.
+ * Copy "R&S Gestión y Obras | Español" — versión Paraguay, principal (rota "/").
+ * Copy aprovada pelo cliente (voseo); a estrutura precisa ser idêntica à de pt.ts.
  */
 import type { Content } from "./pt";
 
@@ -11,7 +11,7 @@ export const es: Content = {
 
   brand: "R&S Gestión y Obras",
   logoLine: "Gestión y Obras",
-  tagline: ["Reformas", "Acabados", "Construcción"],
+  tagline: ["Reformas", "Terminaciones", "Construcción"],
 
   nav: {
     links: [
@@ -25,28 +25,28 @@ export const es: Content = {
 
   hero: {
     title: {
-      lead: "Reformas residenciales y comerciales conducidas con",
+      lead: "Reformas residenciales y comerciales dirigidas con",
       highlight: "presupuesto cerrado y cronograma claro.",
     },
-    text: "Organizamos la obra desde la definición técnica inicial hasta la entrega, coordinando a los equipos en campo para que usted siga el avance real cada semana.",
-    cta: "Consultar sobre mi reforma",
-    note: "Indique qué inmueble necesita reformar para definir los servicios necesarios.",
+    text: "Organizamos la obra desde la definición técnica inicial hasta la entrega, coordinando a los gremios en campo para que sepas qué avanza cada semana.",
+    cta: "Consultar por mi reforma",
+    note: "Contanos qué inmueble querés intervenir para definir qué trabajos requiere tu obra.",
   },
 
   portfolio: {
     eyebrow: "Obras entregadas",
-    title: { lead: "Resultados reales en", highlight: "inmuebles ya entregados." },
-    text: "Cada reforma exige decisiones prácticas de distribución e instalaciones para que el espacio funcione bien en la rutina diaria. Conozca algunas de las obras ejecutadas por nuestro equipo.",
-    cta: "Quiero presupuestar mi reforma",
+    title: { lead: "Resultados reales en", highlight: "ambientes ya entregados." },
+    text: "Cada reforma exige decisiones prácticas de distribución e instalaciones para que el espacio funcione bien en el uso diario. Revisá algunas de las obras que ya ejecutamos.",
+    cta: "Quiero cotizar mi reforma",
   },
 
   obras: [
     { title: "Departamento", tag: "Reforma residencial" },
     { title: "Cocina", tag: "Reforma residencial" },
     { title: "Local comercial", tag: "Adecuación comercial" },
-    { title: "Baño", tag: "Acabados" },
+    { title: "Baño", tag: "Terminaciones" },
     { title: "Residencia", tag: "Construcción desde cero" },
-    { title: "Revestimientos", tag: "Acabados" },
+    { title: "Revestimientos", tag: "Terminaciones" },
   ],
 
   services: {
@@ -55,19 +55,19 @@ export const es: Content = {
     items: [
       {
         title: "Reformas residenciales",
-        text: "Actualizamos casas y departamentos ajustando la distribución y las instalaciones al uso real de los moradores.",
+        text: "Actualizamos casas y departamentos adaptando la distribución y las instalaciones a las necesidades de quienes los habitan.",
       },
       {
-        title: "Acabados de obra",
+        title: "Terminaciones de obra",
         text: "Ejecutamos revestimientos, pintura, carpintería y ajustes finos con revisión técnica antes de la entrega.",
       },
       {
         title: "Adecuación comercial",
-        text: "Preparamos locales y oficinas considerando la operación diaria y el plazo de apertura del negocio.",
+        text: "Preparamos oficinas, locales y consultorios considerando la funcionalidad operativa y los plazos de apertura.",
       },
       {
         title: "Construcción desde cero",
-        text: "Evaluamos el terreno y el proyecto arquitectónico para definir la viabilidad técnica y dirigir toda la ejecución.",
+        text: "Evaluamos tu terreno y tus planos para definir la viabilidad técnica y dirigir la ejecución completa.",
       },
     ],
   },
@@ -76,35 +76,35 @@ export const es: Content = {
     eyebrow: "El problema",
     title: { lead: "Por qué tantas reformas se atrasan y", highlight: "superan el presupuesto inicial." },
     text: [
-      "Cuando usted contrata prestadores por separado, sin una dirección única, nadie responde por la secuencia entre los servicios.",
-      "Un atraso en la albañilería frena la instalación eléctrica, se pierde el control de los materiales y resulta difícil saber qué porcentaje real se ejecutó o cuánto falta para concluir la obra.",
+      "Cuando contratás gremios por separado sin una dirección única, nadie responde por la secuencia entre oficios.",
+      "Un retraso en albañilería frena la parte eléctrica, los materiales pierden control y resulta difícil saber qué porcentaje real se ejecutó ni cuánto falta para cerrar la obra.",
     ],
-    closing: "Nuestro trabajo comienza ordenando esas dependencias antes de la primera demolición.",
+    closing: "Nuestro trabajo empieza ordenando esas dependencias antes de demoler la primera pared.",
     photoAlt: "Obra con etapas dependientes",
     stages: ["Demolición", "Albañilería", "Electricidad", "Revestimientos"],
-    cardLate: { title: "Albañilería", text: "Atraso en la etapa" },
-    cardBlocked: { title: "Electricidad", text: "Frenada por la albañilería", note: "Revestimientos y pintura en espera" },
+    cardLate: { title: "Albañilería", text: "Retraso en la etapa" },
+    cardBlocked: { title: "Electricidad", text: "Frenada por la albañilería", note: "Terminaciones y pintura en espera" },
   },
 
   method: {
     eyebrow: "Diferenciales",
-    title: { lead: "Cómo mantenemos el control técnico", highlight: "del inicio a la entrega." },
+    title: { lead: "Cómo mantenemos el control técnico", highlight: "de principio a fin." },
     items: [
       {
-        title: "Presupuesto por etapas",
-        text: "Detallamos por escrito los servicios incluidos y las condiciones comerciales para que usted sepa exactamente qué está contratando antes de aprobar la obra.",
+        title: "Presupuesto por rubros",
+        text: "Detallamos las partidas incluidas y las condiciones comerciales por escrito para que sepas qué contratás antes de aprobar la obra.",
       },
       {
         title: "Cronograma secuencial",
-        text: "Definimos la entrada de cada equipo según la dependencia técnica real entre los servicios, con fechas de referencia para seguir el avance.",
+        text: "Ordenamos la entrada de cada oficio según la dependencia real de los trabajos, con fechas de referencia para seguir el avance.",
       },
       {
-        title: "Equipos calificados",
-        text: "Asignamos técnicos y prestadores con experiencia específica en cada frente, evitando improvisaciones en la obra.",
+        title: "Oficios calificados",
+        text: "Asignamos técnicos y cuadrillas con experiencia específica en cada rubro en lugar de improvisar soluciones en obra.",
       },
       {
         title: "Supervisión en campo",
-        text: "Inspeccionamos la ejecución en el inmueble y enviamos reportes periódicos sobre el avance real de los servicios.",
+        text: "Verificamos la ejecución en el inmueble y te reportamos el estado real de los trabajos con frecuencia definida.",
       },
     ],
     cta: "Pedir evaluación de mi obra",
@@ -112,59 +112,59 @@ export const es: Content = {
 
   process: {
     eyebrow: "Proceso",
-    title: { lead: "Cómo avanzamos desde el primer contacto", highlight: "hasta la entrega." },
+    title: { lead: "Cómo avanzamos desde la consulta", highlight: "hasta la entrega." },
     steps: [
       {
         title: "Relevamiento inicial",
-        text: "Usted nos informa la ubicación del inmueble y el tipo de intervención que planea realizar.",
+        text: "Nos enviás la ubicación del inmueble y el tipo de intervención que tenés en mente.",
       },
       {
         title: "Evaluación técnica",
-        text: "Analizamos la información y, cuando el caso lo requiere, agendamos una visita al lugar para verificar medidas y condiciones estructurales.",
+        text: "Revisamos la información y, cuando el proyecto lo requiere, agendamos una visita al lugar para relevar medidas y condiciones existentes.",
       },
       {
-        title: "Envío de la propuesta",
-        text: "Presentamos el presupuesto detallado por servicio y las condiciones comerciales para su análisis.",
+        title: "Envío de propuesta",
+        text: "Preparamos el presupuesto desglosado con los trabajos incluidos y las condiciones comerciales para tu revisión.",
       },
       {
-        title: "Programación de la obra",
-        text: "Con la propuesta aprobada, fijamos la fecha de inicio y el calendario de entrada de cada equipo.",
+        title: "Programación de obra",
+        text: "Con la propuesta aprobada, fijamos la fecha de inicio y el calendario de trabajo para cada oficio.",
       },
       {
         title: "Dirección y entrega",
-        text: "Coordinamos el trabajo en obra y verificamos cada etapa ejecutada hasta la inspección final con usted.",
+        text: "Coordinamos a las cuadrillas en campo y controlamos la ejecución de cada rubro hasta la revisión final con vos.",
       },
     ],
-    cta: "Hablar por WhatsApp",
+    cta: "Escribinos por WhatsApp",
   },
 
   manifesto: {
     eyebrow: "Por qué invertir en una reforma organizada",
-    title: { lead: "Una reforma bien dirigida protege", highlight: "su patrimonio y su tiempo." },
-    text: "Renovar un inmueble representa una inversión alta, en la que las decisiones tomadas a último momento durante la obra suelen costar mucho más que una buena planificación previa. Con el alcance cerrado y la secuencia de trabajo transparente, usted decide compras y acabados sin apuro y sabe exactamente dónde se aplica cada valor.",
+    title: { lead: "Una reforma bien dirigida protege", highlight: "tu patrimonio y tu tiempo." },
+    text: "Renovar un inmueble implica una inversión relevante, donde las decisiones improvisadas en plena obra suelen costar más que una buena planificación previa. Cuando los rubros están definidos y el orden de trabajo es transparente, resolvés compras y definiciones estéticas sin apuros y sabés en qué se aplica cada monto invertido.",
   },
 
   compare: {
     eyebrow: "Comparación de propuestas",
-    title: { lead: "Antes de decidir por el menor precio,", highlight: "compare qué incluye cada presupuesto." },
-    text: "Dos propuestas pueden presentar valores muy diferentes simplemente porque una de ellas omite etapas, insumos auxiliares o la coordinación entre equipos.",
-    checklistIntro: "Antes de firmar el contrato, conviene verificar:",
+    title: { lead: "Antes de decidir por el precio más bajo,", highlight: "compará qué incluye cada presupuesto." },
+    text: "Dos cotizaciones pueden mostrar cifras muy distintas simplemente porque una omite partidas, materiales auxiliares o la coordinación entre oficios.",
+    checklistIntro: "Antes de contratar, conviene verificar:",
     checklist: [
-      "Qué servicios están cubiertos",
-      "Quién acompaña a los prestadores en el lugar",
-      "Cuál es el criterio para aprobar adicionales",
-      "Cómo se informará el avance semanal",
+      "Qué trabajos están cubiertos",
+      "Quién dirige a las cuadrillas en el lugar",
+      "Con qué criterio se aprueba un adicional",
+      "Cómo se informa el avance semanal",
     ],
-    closing: "Una propuesta clara permite comparar bases equivalentes sin sorpresas en medio de la ejecución.",
+    closing: "Una propuesta detallada te permite evaluar opciones equivalentes sin sorpresas durante la ejecución.",
     cta: "Revisar el alcance de mi proyecto",
   },
 
   about: {
-    eyebrow: "Quién dirige su obra",
-    title: { lead: "Quién dirige", highlight: "su obra" },
+    eyebrow: "Quiénes dirigen tu obra",
+    title: { lead: "Quiénes dirigen", highlight: "tu obra." },
     text: [
-      "R&S Gestión y Obras actúa en el mercado paraguayo ejecutando reformas, acabados y construcciones con foco en la dirección técnica y el cumplimiento de plazos.",
-      "Unimos la planificación de obra y el control directo en campo para entregar inmuebles listos para usar, sin transferir la coordinación diaria al propietario.",
+      "R&S Gestión y Obras actúa en el mercado paraguayo ejecutando reformas, terminaciones y construcciones con foco en dirección técnica y cumplimiento de plazos.",
+      "Reunimos planificación de obra y control directo en campo para entregar inmuebles listos para usar, sin trasladar la coordinación diaria al propietario.",
     ],
   },
 
@@ -173,53 +173,54 @@ export const es: Content = {
     title: { lead: "Preguntas", highlight: "frecuentes" },
     items: [
       {
-        q: "¿Qué tipos de obras ejecutan?",
-        a: "Ejecutamos reformas residenciales y comerciales, acabados completos y construcciones desde cero, definiendo en cada proyecto si la intervención será parcial o integral.",
+        q: "¿Qué tipo de obras realizan?",
+        a: "Ejecutamos reformas en viviendas y locales comerciales, terminaciones completas y construcciones desde cero, definiendo en cada caso si la intervención será parcial o integral.",
       },
       {
-        q: "¿Cómo pido un presupuesto?",
-        a: "Envíe un mensaje por WhatsApp indicando en qué ciudad está el inmueble y qué ambientes pretende reformar. Con esos datos, agendamos el relevamiento técnico.",
+        q: "¿Cómo solicito un presupuesto?",
+        a: "Escribinos por WhatsApp indicando en qué ciudad está el inmueble y qué ambientes querés intervenir. Con esos datos coordinamos el relevamiento técnico.",
       },
       {
         q: "¿Cuánto cuesta una reforma?",
-        a: "El valor depende de la superficie, del estado actual de las instalaciones, de los materiales elegidos y de los servicios incluidos. Enviamos el presupuesto cerrado solamente después de evaluar el inmueble.",
+        a: "El valor varía según los metros cuadrados, el estado actual de las instalaciones, los materiales elegidos y los rubros incluidos. Emitimos un presupuesto cerrado recién después de evaluar el inmueble.",
       },
       {
-        q: "¿Cuánto tiempo lleva la ejecución?",
-        a: "El plazo varía según la complejidad técnica y la cantidad de frentes de trabajo involucrados. Usted recibe el cronograma estimado junto con la propuesta y las fechas definitivas antes del inicio.",
+        q: "¿Cuánto tiempo demora la ejecución?",
+        a: "El plazo se calcula en función de la complejidad técnica y la cantidad de oficios involucrados. Recibís el cronograma estimado junto con la propuesta y las fechas definitivas antes de iniciar.",
       },
       {
-        q: "¿En qué zonas atienden?",
-        a: "Envíe la ubicación exacta del inmueble por WhatsApp para que confirmemos la disponibilidad operativa en su zona.",
+        q: "¿En qué zonas trabajan?",
+        a: "Indicanos la ubicación exacta de tu inmueble por WhatsApp para confirmar disponibilidad operativa en tu zona.",
       },
       {
         q: "¿La visita técnica tiene costo?",
-        a: "Informamos todas las condiciones de la evaluación y de la visita al inmueble antes de agendarla.",
+        a: "Las condiciones de la evaluación y de la visita al inmueble se informan con claridad antes de agendarla.",
       },
       {
         q: "¿Puedo contratar solo una parte de la reforma?",
-        a: "Sí, siempre que el alcance sea técnicamente viable. Indique qué servicios necesita ejecutar para confirmar si podemos asumir esa etapa.",
+        a: "Sí, siempre que el alcance sea técnicamente viable. Contanos qué rubros necesitás resolver para confirmar si podemos tomarlos.",
       },
     ],
   },
 
   finalCta: {
     eyebrow: "Contacto",
-    title: { lead: "Consulte sobre", highlight: "su reforma." },
-    text: "Si planea reformar un inmueble residencial o comercial, envíe los datos básicos por WhatsApp para que evaluemos el alcance técnico y preparemos su presupuesto.",
-    cta: "Hablar por WhatsApp",
+    title: { lead: "Consultá por", highlight: "tu reforma." },
+    text: "Si planeás renovar tu casa, departamento o local comercial, escribinos con los datos básicos del inmueble para analizar los trabajos necesarios y preparar tu presupuesto.",
+    cta: "Escribinos por WhatsApp",
   },
 
-  whatsappMessage: "¡Hola! Vine por el sitio y me gustaría saber más información",
+  whatsappMessage: "Hola, quiero consultar por una reforma. Mi inmueble está en [ciudad] y necesito intervenir [ambiente/tipo de obra].",
 
   form: {
+    intro: "Hola, quiero consultar por una reforma.",
     cityLabel: "Ciudad del inmueble",
     cityPlaceholder: "Ej.: Ciudad del Este",
     workLabel: "Ambiente o tipo de obra",
     workPlaceholder: "Ej.: cocina y baño",
     messageLabel: "Mensaje",
     cityDetail: "Mi inmueble está en {v}.",
-    workDetail: "Necesito reformar {v}.",
+    workDetail: "Necesito intervenir {v}.",
   },
 
   ui: {
@@ -231,7 +232,7 @@ export const es: Content = {
     closeMenu: "Cerrar menú",
     prev: "Anterior",
     next: "Siguiente",
-    whatsappAria: "Hablar por WhatsApp",
+    whatsappAria: "Escribinos por WhatsApp",
     footer: {
       whatsapp: "WhatsApp",
       instagram: "Instagram",

@@ -15,7 +15,7 @@ import FloatingWhatsApp from "@/components/ui/FloatingWhatsApp";
 import Header from "@/components/ui/Header";
 import type { Content } from "@/lib/content";
 
-/** A página inteira, no idioma de `content`. Usada por "/" (português) e "/py" (espanhol). */
+/** A página inteira, no idioma de `content`. Usada por "/" (espanhol) e "/br" (português). */
 export default function LandingPage({ content: t }: { content: Content }) {
   return (
     <ContentProvider content={t}>
